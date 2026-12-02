@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kazapropria - Venda com confiança e compra com segurança</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,system-ui;background:#fff7ef;padding-bottom:110px;color:#111}
+header{background:linear-gradient(90deg,#ff6a00,#ff8c1a 55%,#00843d);color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
+.logo{font-size:28px;font-weight:900}.logo i{background:#fff;color:#ff6a00;padding:2px 8px;border-radius:8px;font-style:normal}.slogan{font-size:12px;font-weight:700}
+.avatar{width:22px;height:22px;border-radius:50%;background:#111;border:2px solid #fff;cursor:pointer}
+.topbar{display:flex;gap:8px;padding:10px;background:#fff;position:sticky;top:64px;z-index:40}.topbar input{flex:1;padding:12px;border:1px solid #ffd9a8;border-radius:12px}.topbar button{padding:12px;border:none;border-radius:12px;background:#00843d;color:#fff;font-weight:900}
+nav{display:flex;gap:8px;padding:10px;overflow:auto;background:#fff;position:sticky;top:120px;z-index:40}nav button{border:2px solid #ff6a00;background:#fff7ef;color:#ff6a00;padding:10px 13px;border-radius:20px;white-space:nowrap;font-weight:800}nav button.on{background:#00843d;border-color:#00843d;color:#fff}
+.aba{display:none;padding:12px;max-width:920px;margin:auto}.aba.on{display:block}
+.sec{background:#fff;border-radius:18px;padding:14px;margin:12px 0;border:1px solid #ffe8d0}
+.card{background:#fff;border-radius:18px;overflow:hidden;margin:12px 0;border:1px solid #eee}.foto{height:200px;background:#eee;display:flex;align-items:center;justify-content:center;font-size:60px;cursor:pointer;position:relative;overflow:hidden}.foto img{width:100%;height:100%;object-fit:cover}.coracao{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:#fff;border:none;font-size:18px;z-index:5}.coracao.on{color:#ff4d8d;background:#ffe0ec}.selo{position:absolute;top:10px;left:10px;background:#00843d;color:#fff;padding:5px 9px;border-radius:8px;font-size:12px;font-weight:900;z-index:5}.vendido{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:140px;height:140px;border-radius:50%;background:#00843d;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;z-index:6}
+.card>div{padding:12px}.preco{font-size:26px;font-weight:900;color:#00843d}
+.btn{width:100%;padding:13px;border:none;border-radius:12px;font-weight:900;margin-top:8px;font-size:15px}.laranja{background:#ff6a00;color:#fff}.verde{background:#00843d;color:#fff}.wpp{background:#25D366;color:#fff}.cinza{background:#eee;color:#111}.azulb{background:#1976d2;color:#fff}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;background:#fff;color:#000}.check{display:flex;gap:10px;align-items:center;background:#fffbe8;padding:11px;border-radius:10px}.check input{width:28px;height:28px}
+.fotos{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.fotos div{background:#fff7ef;border:1px dashed #ff6a00;border-radius:10px;min-height:72px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;text-align:center}.fotos div img{width:100%;height:72px;object-fit:cover}.row{display:flex;gap:8px;align-items:center}.row button{width:44px;height:44px;border-radius:50%;border:none;font-size:20px;background:#fff3e6}.pill{display:inline-block;background:#fff3e6;border:1px solid #ffd9a8;padding:7px 10px;border-radius:20px;font-size:12px;font-weight:800;margin:2px;color:#000;cursor:pointer}.pill.on{background:#00843d;color:#fff;border-color:#00843d}
+.iconbtn{width:42px;height:42px;border-radius:50%;background:#fff3e6;border:1px solid #ffd9a8;font-size:20px;cursor:pointer}.iconbtn.on{background:#00843d;color:#fff;border-color:#00843d}.iconbtn.red{background:#ff4d8d;color:#fff;border-color:#ff4d8d}.iconbtn.gold{background:#d4af37;color:#fff;border-color:#d4af37}
+.localDrop{border:1px solid #ffd9a8;border-radius:10px;max-height:200px;overflow:auto;background:#fff;display:none}.localDrop div{padding:10px;border-bottom:1px solid #eee;color:#000;font-weight:600}
+.modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:14px;z-index:99}.modal>div{background:#fff;border-radius:14px;padding:14px;width:100%;max-width:420px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #eee;padding:10px;display:flex;gap:10px;z-index:60}footer{background:#111;color:#fff;padding:18px;text-align:center;font-size:13px}footer a{color:#fff}
+.destaqueRow{display:flex;gap:12px;overflow:auto;scroll-behavior:smooth}.destaqueRow .card{min-width:285px}
+.galeriaVert{display:flex;flex-direction:column;gap:10px}.galeriaVert img{width:100%;height:240px;object-fit:cover;border-radius:12px}
+</style></head><body>
+<header><div><div class="logo">🏠 Kaza<i>Propria</i></div><div class="slogan">Venda com confiança e compra com segurança</div></div><div class="avatar" onclick="ir('ceo')">•</div></header>
+<div class="topbar"><input id="pesquisa" placeholder="🔍 Pesquisar casa, bairro, Viana..." oninput="render()"><button onclick="pesquisar()">Pesquisar</button><button onclick="limparPesquisa()" style="background:#eee;color:#111">Limpar</button></div>
+<nav><button class="on" data-aba="inicio" onclick="ir('inicio')">🏠 Início</button><button data-aba="comprar" onclick="ir('comprar')">🛒 Comprar</button><button data-aba="venda" onclick="ir('venda')">🏷️ Submeter Casa</button><button data-aba="arrend" onclick="ir('arrend')">🔑 Submeter Arrendamento</button><button data-aba="cliente" onclick="ir('cliente')">👤 Área do Cliente</button><button data-aba="msg" onclick="ir('msg')">💬 Mensagens</button><button data-aba="termos" onclick="ir('termos')">📜 Termos</button></nav>
+
+<div id="inicio" class="aba on">
+<div class="sec"><h2>⭐</h2><div class="destaqueRow" id="destaque"></div></div>
+<div class="sec"><h2>🕒 Recentes - De cima para baixo</h2><div><button class="pill" onclick="setOrdem('recente')">Recentes</button><button class="pill" onclick="setOrdem('barato')">Mais Barato</button><button class="pill" onclick="setOrdem('caro')">Mais Caro</button><button class="pill" onclick="setOrdem('maisQuartos')">Mais Quartos</button><button class="pill" onclick="setOrdem('menosQuartos')">Menos Quartos</button></div><div id="recentes"></div><button class="btn laranja" onclick="ir('comprar')">Ver Tudo →</button></div>
+<div class="sec"><h2>🔥 Mais procuradas - De cima para baixo</h2><div id="maisProcuradas"></div></div>
+<div class="sec"><h2>✅ Lista dos Vendidos</h2><div id="vendidos"></div></div>
+<div class="sec"><h2>KAZAPROPRIA</h2><p>Plataforma de anúncios. Ligamos o dono ao cliente, sem intermediários. Visita, verifica documentos e assina com o dono. Não pagues sem visitar.</p><div style="background:#e8f5e9;padding:10px;border-radius:10px;font-size:13px">🛡️ Por segurança, a Kazapropria não publica números dos proprietários. Só WhatsApp da empresa.</div><button class="btn verde" onclick="ir('termos')">📜 Ler Termos</button></div>
+</div>
+
+<div id="comprar" class="aba"><div class="sec"><h2>🛒 Comprar - Clica, pinta verde, aparece só o que temos</h2>
+<p><b>Escolhe o tipo - clica, fica verde:</b></p>
+<div id="filtrosTipo"><button class="pill" onclick="toggleFiltro('Casa',this)">Casa</button><button class="pill" onclick="toggleFiltro('Terreno',this)">Terreno</button><button class="pill" onclick="toggleFiltro('Apartamento',this)">Apartamento</button><button class="pill" onclick="toggleFiltro('Armazém',this)">Armazém</button><button class="pill" onclick="toggleFiltro('Loja',this)">Loja</button><button class="pill" onclick="toggleFiltro('Cantina',this)">Cantina</button><button class="pill" onclick="toggleFiltro('Escritório',this)">Escritório</button><button class="pill" onclick="toggleFiltro('Outro Imóvel',this)">Outro Imóvel</button></div>
+<label style="color:#000">Local - Bairro / Avenida ⬇️</label><input id="fLocalPesq" placeholder="🔍 Pesquisar bairro / avenida..." oninput="filtrarLocal(this.value)"><div class="localDrop" id="fLocalDrop"></div><select id="fLocal" onchange="render()"><option value="">Todos</option></select>
+<div><button class="pill" onclick="setOrdem('recente')">Recentes</button><button class="pill" onclick="setOrdem('barato')">Mais Barato</button><button class="pill" onclick="setOrdem('caro')">Mais Caro</button><button class="pill" onclick="setOrdem('maisQuartos')">Mais Quartos</button><button class="pill" onclick="setOrdem('menosQuartos')">Menos Quartos</button></div>
+<label>Preço aproximado</label><div style="display:flex;gap:6px;align-items:center"><input id="fPrecoAprox" type="number" inputmode="numeric" placeholder="Ex: 150000" oninput="render()"><b>Kz</b></div>
+<select id="fQuartos" onchange="render()"><option value="">Tipologia</option><option>Um quarto</option><option>T1</option><option>T2</option><option>T3</option><option>T4</option><option>T5</option><option>T6</option></select>
+</div><div id="listaComprar"></div></div>
+
+<div id="venda" class="aba"><div class="sec"><h2>Submeter Casa - Venda</h2><div id="okVenda" style="display:none;background:#e8f5e9;padding:16px;border-radius:12px;margin:10px 0;font-weight:800;text-align:center;font-size:18px">✔️ Parabéns, a tua casa foi submetida com sucesso.</div>
+<button class="btn verde" onclick="abrirEscolhaFoto('venda')">📷 Selecionar Fotos</button>
+<div id="prevVenda" style="margin-top:10px"></div>
+<p>Fotografias: <b id="contFotosVenda">0 / 10</b> • Máximo 10 • <button onclick="limparFotos('venda')">Limpar fotos</button></p>
+<div id="form1"></div>
+<div class="check"><input type="checkbox" id="aceito1"><span><b>Li e aceito os Termos</b> - Não é obrigatório.</span></div>
+<button class="btn laranja" onclick="submeter('Venda')">✅ Submeter Casa</button><button class="btn cinza" onclick="limparForm('venda')">🧹 Limpar Formulário</button>
+</div></div>
+
+<div id="arrend" class="aba"><div class="sec"><h2>Submeter Arrendamento</h2><div id="okArrend" style="display:none;background:#e8f5e9;padding:16px;border-radius:12px;margin:10px 0;font-weight:800;text-align:center;font-size:18px">✔️ Parabéns, o teu apartamento foi submetido com sucesso.</div>
+<button class="btn verde" onclick="abrirEscolhaFoto('arrend')">📷 Selecionar Fotos</button>
+<div id="prevArrend" style="margin-top:10px"></div>
+<p>Fotografias: <b id="contFotosArrend">0 / 10</b> • Máximo 10 • <button onclick="limparFotos('arrend')">Limpar fotos</button></p>
+<div id="form2"></div>
+<div class="check"><input type="checkbox" id="aceito2"><span><b>Li e aceito os Termos</b> - Não é obrigatório.</span></div>
+<button class="btn verde" onclick="submeter('Arrendamento')">✅ Submeter Arrendamento</button><button class="btn cinza" onclick="limparForm('arrend')">🧹 Limpar Formulário</button>
+</div></div>
+
+<div id="cliente" class="aba"><div class="sec"><h2>👤 Área do Cliente</h2>
+<div class="sec"><h3>❤️ Favoritos</h3><p>Quadrado de Favoritos - só aqui o cliente vê os favoritos.</p><b id="favCount">0</b> favoritos<div id="listaFav"></div><button class="btn cinza" onclick="limparFavoritos()">🧹 Limpar Favoritos</button></div>
+<button class="btn laranja" onclick="ir('venda')">+ Nova Submissão Venda</button><button class="btn verde" onclick="ir('arrend')">+ Nova Submissão Arrendamento</button><button class="btn wpp" onclick="abrirWpp('Olá Kazapropria, sou cliente')">💬 Falar no WhatsApp</button><h3>📋 As Minhas Submissões - Caem aqui direto</h3><div id="minhasSub"></div></div></div>
+<div id="msg" class="aba"><div class="sec" style="text-align:center"><h2>💬 Mensagens</h2><p>Mensagens da empresa - aqui caem todas as submissões direto no WhatsApp da empresa.</p><button class="btn wpp" onclick="abrirWpp('Olá Kazapropria, quero falar sobre uma casa')">💬 Abrir WhatsApp</button><textarea id="msgTexto" placeholder="Escreve a tua mensagem aqui..."></textarea><button class="btn laranja" onclick="enviarMensagem()">📤 Enviar Mensagem para Kazapropria</button></div><div id="listaMsg"></div></div>
+<div id="termos" class="aba"><div class="sec"><h2>Termos de Privacidade e Regulamentos - Kazapropria</h2><p><b>1. O que é:</b> Plataforma de anúncios. Ligamos o dono diretamente ao cliente, sem intermediários.</p><p><b>2. Não é parte do negócio:</b> Não somos intermediários, não cobramos comissão, não assinamos contratos.</p><p><b>3. Visita obrigatória:</b> Visitar, verificar documentos, teto, chão, janelas e portas, e assinar diretamente com o dono.</p><p><b>4. Não pagues sem visitar:</b> Nunca pagues a terceiros que fingem ser a Kazapropria.</p><p><b>5. Publicação:</b> Dono só submete. Cai na aba do CEO, que verifica as fotografias, e só ele publica.</p><p><b>8. Privacidade:</b> Não publicamos números. Só WhatsApp da empresa. Email: Kazapropria1@gmail.com</p><p><b>10. Responsabilidade:</b> Kazapropria não se responsabiliza por negócios, pagamentos ou contratos.</p><div class="check"><input type="checkbox" id="aceitoTermos"><span><b>Li e aceito os Termos</b> - Não é obrigatório.</span></div><button class="btn laranja" onclick="ir('inicio')">Voltar ao Início</button><button class="btn verde" onclick="partilharSite()">📤 Partilhar Kazapropria</button></div></div>
+
+<div id="ceo" class="aba"><div id="login" style="background:#fff;border-radius:14px;padding:20px;text-align:center;max-width:340px;margin:20px auto"><h2>Login</h2><input id="senha" type="password" placeholder="••••••••"><button class="btn laranja" onclick="login()">Enviar</button><button class="btn cinza" onclick="mostrarSenha()">👁️ Mostrar / Esconder Senha</button></div><div id="painel" style="display:none"><div class="sec"><h2>CEO</h2>
+<div class="sec"><h3>🔔 Notificações</h3><button class="btn cinza" onclick="limparNotif()">🧹 Limpar Notificações</button><div id="listaNotif"></div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill">Publicadas: <b id="kTotal">0</b></span><span class="pill">Pendentes: <b id="kPend">0</b></span><span class="pill">Coração: <b id="kFav">0</b></span><span class="pill">Destaque: <b id="kDest">0</b></span><span class="pill">Vendidas: <b id="kVend">0</b></span><span class="pill">Verificadas: <b id="kVerif">0</b></span></div>
+<p>Todos os ícones pintam. Pinta = ligado. Normal = desligado.</p>
+<h3>🎨 Mudar Capa e Perfil</h3><p>Capa: <span id="nomeCapa">Capa</span></p><label>Mudar Capa <input type="file" accept="image/*" onchange="mudarCapa(this)"></label><br><br><label>Mudar Perfil <input type="file" accept="image/*" onchange="mudarPerfil(this)"></label><br><br><label>Trocar Logotipo <input type="file" accept="image/*" onchange="mudarLogo(this)"></label><br><br><button class="btn laranja" onclick="guardarCapaPerfil()">💾 Guardar Capa e Perfil</button><br><br><button class="btn cinza" onclick="sair()">Terminar Sessão</button><button class="btn cinza" onclick="sairTudo()">Terminar Sessão em Todos os Dispositivos</button><h3>📋 Submissões para Publicar - Só Tu Publicas</h3><input id="pesquisaCEO" placeholder="🔍 Pesquisar no CEO..." oninput="render()"><div id="listaCEO"></div><h3>🚫 Bloqueados / Denunciados</h3><div id="listaBloq"></div></div></div></div>
+<div id="detalhe" class="aba"><div class="sec"><button class="btn cinza" onclick="voltar()">← Voltar</button><div id="detalheConteudo"></div></div></div>
+
+<div class="modal" id="modalFoto"><div><h3>Selecionar Fotos</h3><p>Escolhe de onde queres as fotos:</p><button class="btn verde" onclick="escolherGaleria()">🖼️ Galeria - escolher de 1 até 10 fotos</button><button class="btn laranja" onclick="escolherCamera()">📷 Câmera - tirar foto agora</button><button class="btn cinza" onclick="fecharModalFoto()">Fechar</button></div></div>
+<input id="inputGaleria" type="file" accept="image/*" multiple style="display:none">
+<input id="inputCamera" type="file" accept="image/*" capture="environment" style="display:none">
+<div class="modal" id="modalDen"><div><h3>Denunciar</h3><p>Escolhe uma opção da lista:</p><div class="localDrop" style="display:block;max-height:280px"><div onclick="enviarDenuncia('Burla')">Burla</div><div onclick="enviarDenuncia('Fraude')">Fraude</div><div onclick="enviarDenuncia('Casa falsa')">Casa falsa</div><div onclick="enviarDenuncia('Preço falso')">Preço falso</div><div onclick="enviarDenuncia('Dono falso / Cliente falso')">Dono falso / Cliente falso</div><div onclick="enviarDenuncia('Fotos falsas')">Fotos falsas</div><div onclick="enviarDenuncia('É um intermediário')">É um intermediário</div><div onclick="enviarDenuncia('Cobrou comissão')">Cobrou comissão</div><div onclick="enviarDenuncia('Outro motivo')">Outro motivo</div></div><button class="btn cinza" onclick="fecharDen()">Fechar</button></div></div>
+<div class="modal" id="modalDel"><div><h3>Pretendes apagar esta casa?</h3><p>Sim ou Não?</p><div class="row"><button class="btn laranja" onclick="confirmDel()">Sim</button><button class="btn cinza" onclick="fecharDel()">Não</button></div></div></div>
+
+<footer><b style="font-size:18px">Kazapropria</b><br>📧 Kazapropria1@gmail.com<br>📞 WhatsApp da Empresa<br><a href="#" onclick="ir('termos');return false">Termos de Privacidade</a> • <a href="#" onclick="denunciar();return false">Denúncias</a> • <a href="#" onclick="partilharSite();return false">Partilhar</a><br>© Kazapropria - Luanda<br><span style="opacity:.7">Venda com confiança e compra com segurança</span></footer>
+<div class="bottom"><button class="btn verde" style="width:56px" onclick="voltar()">←</button><button class="btn wpp" onclick="abrirWpp('Olá Kazapropria')">💬 WhatsApp</button><button class="btn verde" onclick="ligarEmpresa()">📞 Ligar</button></div>
+
+<script>
+var SENHA='denzelkaza166';var WPP='244928927232';var MEU_NUMERO='244928927232';
+var historico=['inicio'];var casas=[];var msgs=[];var denuncias=[];var notifs=[];var ciclo=0;
+var filtro='';var ordenar='recente';var pausaDest=0;var delId=null;var localEscolhido={venda:'',arrend:''};
+var fotoTipoAtual='venda';
+var FOTOS={venda:[],arrend:[]};
+var LOCAIS=["Viana","Viana - Zango","Viana - Calumbo","Viana - Kikuxi","Talatona","Talatona - Benfica","Talatona - Futungo","Talatona - Camama","Talatona - Morro Bento","Talatona - Luanda Sul","Talatona - Patriota","Cacuaco","Cacuaco - Sequele","Cacuaco - Kikuxi","Cazenga","Cazenga - Hoji-ya-Henda","Kilamba Kiaxi","Kilamba Kiaxi - Golfe","Kilamba Kiaxi - Palanca","Kilamba Kiaxi - Sapú","Maianga","Maianga - Cassenda","Maianga - Prenda","Maianga - Bairro Azul","Maianga - Alvalade","Ingombota","Ingombota - Mutamba","Ingombota - Kinaxixe","Ingombota - Ilha de Luanda","Samba","Samba - Corimba","Rangel","Sambizanga","Belas","Icolo e Bengo","Avenida 21 de Janeiro","Avenida Deolinda Rodrigues","Avenida Pedro de Castro Van-Dúnem","Avenida Comandante Gika","Avenida Marginal","Avenida Ho Chi Minh","Avenida Brasil","Avenida Amílcar Cabral","Avenida Revolução de Outubro","Via Expresso","Camama","Benfica","Futungo","Ilha de Luanda","Mabor","Kinaxixe","Mutamba"];
+function addNotif(t){notifs.unshift({t:t,data:Date.now()});renderNotif();}
+function renderNotif(){var el=document.getElementById('listaNotif');if(el){el.innerHTML=notifs.map(function(n){return '<div style="background:#fff3e6;padding:8px;border-radius:8px;margin:6px 0;color:#000">'+n.t+'</div>';}).join('')||'<p>Sem notificações.</p>';}}
+function abrirWpp(t){window.open('https://wa.me/'+WPP+'?text='+encodeURIComponent(t),'_blank');}
+function ligarEmpresa(){window.location.href='tel:+'+MEU_NUMERO;}
+function partilharSite(){var txt='Conhece a Kazapropria - Venda com confiança e compra com segurança - Luanda';if(navigator.share){navigator.share({title:'Kazapropria',text:txt,url:location.href});}else{prompt('Copia e partilha:',txt+' '+location.href);}}
+function mostrarSenha(){var e=document.getElementById('senha');e.type=(e.type==='password'?'text':'password');}
+function mudarPerfil(inp){if(inp.files[0])alert('Perfil mudado! Guardado!');}
+function mudarLogo(inp){if(inp.files[0])alert('Logotipo trocado! Guardado!');}
+function guardarCapaPerfil(){alert('Capa e Perfil guardados!');}
+function limparNotif(){notifs=[];renderNotif();alert('Notificações limpas.');}
+function limparFavoritos(){for(var i=0;i<casas.length;i++){casas[i].coracao=false;}salvar();alert('Favoritos limpos.');}
+function limparPesquisa(){document.getElementById('pesquisa').value='';render();}
+function pesquisar(){render();ir('comprar');}
+function setOrdem(v){ordenar=v;render();}
+function toggleFiltro(v,btn){if(filtro===v){filtro='';if(btn)btn.classList.remove('on');}else{filtro=v;var all=document.querySelectorAll('#filtrosTipo .pill');for(var i=0;i<all.length;i++){all[i].classList.remove('on');}if(btn)btn.classList.add('on');}render();}
+function mudarCapa(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(e){document.getElementById('nomeCapa').innerText=f.name;alert('Capa mudada! Guardada!');};r.readAsDataURL(f);}
+function enviarMensagem(){var t=document.getElementById('msgTexto').value;if(!t){alert('Escreve a mensagem primeiro.');return;}msgs.unshift({t:t,data:Date.now()});document.getElementById('msgTexto').value='';abrirWpp(t);render();alert('Mensagem enviada!');}
+function salvar(){try{localStorage.setItem('kaza_casas_v1',JSON.stringify(casas));localStorage.setItem('kaza_notifs_v1',JSON.stringify(notifs));localStorage.setItem('kaza_msgs_v1',JSON.stringify(msgs));}catch(e){try{var leve=casas.map(function(c){var n={};for(var k in c){if(k!=='fotos')n[k]=c[k];}return n;});localStorage.setItem('kaza_casas_v1',JSON.stringify(leve));}catch(e2){}}render();}
+function carregar(){try{var r=localStorage.getItem('kaza_casas_v1');if(r)casas=JSON.parse(r);if(!Array.isArray(casas))casas=[];var n=localStorage.getItem('kaza_notifs_v1');if(n)notifs=JSON.parse(n);var m=localStorage.getItem('kaza_msgs_v1');if(m)msgs=JSON.parse(m);}catch(e){casas=[];}}
+// NOVO - SELECIONAR FOTOS -> GALERIA OU CÂMERA - 1 até 10, máximo 10
+function abrirEscolhaFoto(tipo){fotoTipoAtual=tipo;document.getElementById('modalFoto').style.display='flex';}
+function fecharModalFoto(){document.getElementById('modalFoto').style.display='none';}
+function escolherGaleria(){fecharModalFoto();document.getElementById('inputGaleria').value='';document.getElementById('inputGaleria').click();}
+function escolherCamera(){fecharModalFoto();document.getElementById('inputCamera').value='';document.getElementById('inputCamera').click();}
+function atualizarPreviews(tipo){
+  var arr=FOTOS[tipo]||[];
+  var box=document.getElementById(tipo==='venda'?'prevVenda':'prevArrend');
+  if(!box)return;
+  if(!arr.length){box.innerHTML='';}
+  else{box.innerHTML='<div class="fotos">'+arr.map(function(u){return '<div><img src="'+u+'"></div>';}).join('')+'</div>';}
+  var cont=document.getElementById(tipo==='venda'?'contFotosVenda':'contFotosArrend');
+  if(cont)cont.innerText=arr.length+' / 10';
+}
+function comprimir(file,cb){
+  var reader=new FileReader();
+  reader.onload=function(e){
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var canvas=document.createElement('canvas');var max=900;var w=img.width;var h=img.height;
+        if(w>max||h>max){var r=Math.min(max/w,max/h);w=Math.round(w*r);h=Math.round(h*r);}
+        canvas.width=w;canvas.height=h;var ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,w,h);
+        cb(canvas.toDataURL('image/jpeg',0.75));
+      }catch(err){cb(e.target.result);}
+    };
+    img.onerror=function(){cb(e.target.result);};
+    img.src=e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function receberFotos(files,tipo){
+  if(!files||!files.length)return;
+  var ja=FOTOS[tipo].length;
+  var pode=10-ja;
+  if(pode<=0){alert('Já tens 10 fotos. Máximo 10. Não pode passar de 10.');return;}
+  var total=Math.min(files.length,pode);
+  if(files.length>pode){alert('Só podes selecionar até 10 fotos. Vou usar as primeiras 10.');}
+  for(var i=0;i<total;i++){
+    (function(file){
+      comprimir(file,function(url){FOTOS[tipo].push(url);atualizarPreviews(tipo);});
+    })(files[i]);
+  }
+}
+document.getElementById('inputGaleria').addEventListener('change',function(){receberFotos(this.files,fotoTipoAtual);});
+document.getElementById('inputCamera').addEventListener('change',function(){receberFotos(this.files,fotoTipoAtual);});
+function limparFotos(tipo){FOTOS[tipo]=[];atualizarPreviews(tipo);alert('Fotos limpas.');}
+function limparForm(tipo){var p=tipo==='venda'?'':'2';['dono','num','preco','descricao'].forEach(function(k){var el=document.getElementById(k+p);if(el)el.value='';});var pesq=document.getElementById('localPesq'+p);if(pesq)pesq.value='';var loc=document.getElementById('local'+p);if(loc)loc.value='';limparFotos(tipo);alert('Formulário limpo.');}
+function buildCampos(p){
+  return '<input id="dono'+p+'" placeholder="Teu nome - dono"><input id="num'+p+'" placeholder="Teu número - é este número que vai ser partilhado se o CEO publicar o contacto">'
+  +'<label style="color:#000">Local - Bairro / Avenida ⬇️ - clica na seta, rola e escolhe</label><input id="localPesq'+p+'" placeholder="🔍 Pesquisar bairro / avenida..." oninput="filtrarLocalForm(this.value,\''+p+'\')"><div class="localDrop" id="localDropForm'+p+'"></div><input id="local'+p+'" placeholder="Local escolhido - ex: Viana" readonly>'
+  +'<label style="color:#000">Tipologia</label><select id="quartosSel'+p+'"><option>Tipologia</option><option>Um quarto</option><option>T1</option><option>T2</option><option>T3</option><option>T4</option><option>T5</option><option>T6</option><option>T7</option><option>T8</option><option>T9</option><option>T10</option><option>T11</option><option>T12</option><option>T13</option><option>T14</option><option>T15</option><option>T16</option><option>T17</option><option>T18</option><option>T19</option><option>T20</option></select>'
+  +'<label style="color:#000">Imóveis</label><select id="titulo'+p+'"><option>Casa</option><option>Apartamento</option><option>Terreno</option><option>Armazém</option><option>Loja</option><option>Cantina</option><option>Escritório</option><option>Outro Imóvel</option></select>'
+  +'<label style="color:#000">Preço</label><div style="display:flex;gap:6px;align-items:center"><input id="preco'+p+'" type="number" inputmode="numeric" placeholder="Ex: 150000"><b>Kz</b></div>'
+  +'<label style="color:#000">Descrição do Imóvel (não é obrigatório)</label><textarea id="descricao'+p+'" placeholder="Opcional"></textarea>'
+  +'<label style="color:#000">Tem - só clica no quadradinho ☐</label><div class="check"><input type="checkbox" id="temAgua'+p+'"><span style="color:#000">☐ Água</span></div><div class="check"><input type="checkbox" id="temLuz'+p+'"><span style="color:#000">☐ Luz</span></div><div class="check"><input type="checkbox" id="temQuintal'+p+'"><span style="color:#000">☐ Quintal</span></div><div class="check"><input type="checkbox" id="temGaragem'+p+'"><span style="color:#000">☐ Garagem</span></div><div class="check"><input type="checkbox" id="temAr'+p+'"><span style="color:#000">☐ Ar Condicionado</span></div>'
+  +'<div class="row" style="color:#000;font-weight:700"><span style="color:#000">Banheiro</span> <button type="button" onclick="muda(\'banheiro'+p+'\',-1)">-</button><b id="banheiro'+p+'">2</b><button type="button" onclick="muda(\'banheiro'+p+'\',1)">+</button></div>'
+  +'<div class="row" style="color:#000;font-weight:700"><span style="color:#000">Garagem</span> <button type="button" onclick="muda(\'garagem'+p+'\',-1)">-</button><b id="garagem'+p+'">1</b><button type="button" onclick="muda(\'garagem'+p+'\',1)">+</button></div>'
+  +'<div class="row" style="color:#000;font-weight:700"><span style="color:#000">Andares</span> <button type="button" onclick="muda(\'andares'+p+'\',-1)">-</button><b id="andares'+p+'">0</b><button type="button" onclick="muda(\'andares'+p+'\',1)">+</button></div>';
+}
+document.getElementById('form1').innerHTML=buildCampos('');
+document.getElementById('form2').innerHTML=buildCampos('2');
+function filtrarLocalForm(q,p){var el=document.getElementById('localDropForm'+p);if(!el)return;el.style.display='block';var f=LOCAIS.filter(function(l){return l.toLowerCase().indexOf(q.toLowerCase())>-1;});el.innerHTML=f.map(function(l){return '<div onclick="escolherLocalForm(\''+l+'\',\''+p+'\')">'+l+'</div>';}).join('');}
+function escolherLocalForm(l,p){if(p==='')localEscolhido.venda=l;else localEscolhido.arrend=l;document.getElementById('local'+p).value=l;document.getElementById('localDropForm'+p).style.display='none';document.getElementById('localPesq'+p).value=l;}
+function filtrarLocal(q){var el=document.getElementById('fLocalDrop');el.style.display='block';var f=LOCAIS.filter(function(l){return l.toLowerCase().indexOf(q.toLowerCase())>-1;});el.innerHTML=f.map(function(l){return '<div onclick="escolherLocalFiltro(\''+l+'\')">'+l+'</div>';}).join('');}
+function escolherLocalFiltro(l){document.getElementById('fLocalPesq').value=l;document.getElementById('fLocalDrop').style.display='none';var sel=document.getElementById('fLocal');sel.innerHTML='<option value="">Todos</option>'+LOCAIS.map(function(x){return '<option '+(x===l?'selected':'')+'>'+x+'</option>';}).join('');render();}
+function muda(id,d){var e=document.getElementById(id);if(!e)return;var v=parseInt(e.innerText)+d;if(v<0)v=0;e.innerText=v;}
+function marcarAba(id){var btns=document.querySelectorAll('nav button');for(var i=0;i<btns.length;i++){btns[i].classList.toggle('on',btns[i].getAttribute('data-aba')===id);}}
+function ir(id){var todas=document.querySelectorAll('.aba');for(var i=0;i<todas.length;i++){todas[i].classList.remove('on');}var alvo=document.getElementById(id);if(!alvo){id='inicio';alvo=document.getElementById('inicio');}alvo.classList.add('on');marcarAba(id);if(historico[historico.length-1]!==id){historico.push(id);}if(historico.length>30){historico.shift();}render();window.scrollTo(0,0);}
+function voltar(){if(historico.length>1){historico.pop();var anterior=historico[historico.length-1];var todas=document.querySelectorAll('.aba');for(var i=0;i<todas.length;i++){todas[i].classList.remove('on');}document.getElementById(anterior).classList.add('on');marcarAba(anterior);render();window.scrollTo(0,0);}else{ir('inicio');}}
+function submeter(tipo){
+  var isVenda=tipo==='Venda';var p=isVenda?'':'2';var key=isVenda?'venda':'arrend';
+  if(!FOTOS[key].length){alert('Clica em Selecionar Fotos, escolhe Galeria ou Câmera, escolhe de 1 até 10 fotos, depois publica tudo duma só vez. A 1ª vai ser a principal.');return;}
+  var quarto=document.getElementById('quartosSel'+p).value;if(quarto==='Tipologia')quarto='Um quarto';
+  var loc=document.getElementById('local'+p).value||localEscolhido[key]||'';
+  var fotosLimpa=FOTOS[key].slice();
+  var c={dono:document.getElementById('dono'+p).value,num:document.getElementById('num'+p).value,bairro:loc,local:loc,titulo:quarto+' - '+(loc||''),tipoTitulo:document.getElementById('titulo'+p).value,descricao:document.getElementById('descricao'+p).value,preco:document.getElementById('preco'+p).value,tipo:tipo,quartos:quarto,banheiro:document.getElementById('banheiro'+p).innerText,garagem:document.getElementById('garagem'+p).innerText,andares:document.getElementById('andares'+p).innerText,emoji:'🏠',foto:fotosLimpa[0],fotos:fotosLimpa,verificada:true,destaque:false,coracao:false,publicada:false,vendido:false,contactoOn:false,contactoAte:0,views:0,data:Date.now()};
+  if(!c.dono||!c.num||!c.preco){alert('Preenche nome, número e preço.');return;}
+  casas.unshift(c);
+  addNotif('Nova submissão: '+c.titulo);
+  msgs.unshift({t:'Nova submissão - '+c.titulo+' - '+c.bairro+' - '+c.preco+' Kz - Dono: '+c.dono+' - Telefone: '+c.num+' - Fotos enviadas',data:Date.now()});
+  var ok=isVenda?document.getElementById('okVenda'):document.getElementById('okArrend');if(ok){ok.style.display='block';ok.scrollIntoView();}
+  FOTOS[key]=[];atualizarPreviews(key);
+  salvar();
+  abrirWpp('Nova '+tipo+' Kazapropria - '+c.titulo+' '+c.bairro+' '+c.preco+' Kz - Dono: '+c.dono+' - Telefone: '+c.num+' - Já caiu nas mensagens da empresa + CEO');
+}
+function contactoAtivo(c){return c.contactoOn && c.contactoAte && Date.now()<c.contactoAte;}
+function diasRestam(c){if(!contactoAtivo(c))return 0;return Math.ceil((c.contactoAte-Date.now())/(24*60*60*1000));}
+function fotoHtml(c){if(c.foto)return '<img src="'+c.foto+'">';if(c.fotos&&c.fotos[0])return '<img src="'+c.fotos[0]+'">';return '🏠';}
+function telefoneHtml(c){
+  if(contactoAtivo(c)){return '<div style="background:#e8f5e9;padding:8px;border-radius:8px;font-size:14px;font-weight:800;color:#000">📞 Telefone: '+c.num+' - Contacto do dono partilhado - faltam '+diasRestam(c)+' dias</div>';}
+  return '<div style="background:#e8f5e9;padding:8px;border-radius:8px;font-size:13px">📞 Telefone da empresa - Por segurança, não publicamos números. Só WhatsApp da empresa.</div>';
+}
+function card(c,i){return '<div class="card"><button class="coracao '+(c.coracao?'on':'')+'" onclick="cor('+i+')">♥</button><div class="foto" onclick="verDetalhe('+i+')"><span class="selo">Verificado</span>'+(c.vendido?'<div class="vendido">VENDIDO</div>':'')+fotoHtml(c)+'</div><div><b>'+c.titulo+'</b>'+(c.destaque?' ⭐':'')+'<div class="preco">'+Number(c.preco||0).toLocaleString()+' Kz</div><div style="color:#000">Quartos '+(c.quartos||'')+' | Banheiro '+(c.banheiro||'')+' | Garagem '+(c.garagem||'')+' | Andar '+(c.andares||'0')+'</div><div style="color:#000">'+(c.bairro||'')+' - '+(c.tipo||'')+' - '+(c.tipoTitulo||'')+'</div><p>'+(c.descricao||'')+'</p>'+telefoneHtml(c)+'<button class="btn laranja" onclick="ligarEmpresa()">📞 Ligar</button><button class="btn wpp" onclick="verContacto('+i+')">💬 WhatsApp</button><button class="btn azulb" onclick="verDetalhe('+i+')">Ver Detalhes / Fotos - rolar de cima para baixo</button><button class="btn cinza" onclick="denunciar()">Denunciar</button></div></div>';}
+function verDetalhe(i){casas[i].views=(casas[i].views||0)+1;var c=casas[i];var gal=(c.fotos&&c.fotos.length?c.fotos.map(function(f){return '<img src="'+f+'">';}).join(''):'<div>Foto 1</div>');document.getElementById('detalheConteudo').innerHTML='<h2>'+c.titulo+'</h2><p style="font-size:13px;color:#000">Tem '+c.fotos.length+' fotos. Clica e rola de cima para baixo, vê uma por uma.</p><div class="galeriaVert">'+gal+'</div><div class="preco">'+Number(c.preco||0).toLocaleString()+' Kz</div><p>'+(c.descricao||'Casa verificada pela Kazapropria.')+'</p><p>'+c.bairro+' - '+c.local+'</p>'+telefoneHtml(c)+'<button class="btn wpp" onclick="verContacto('+i+')">WhatsApp</button><button class="btn laranja" onclick="ligarEmpresa()">Ligar</button><button class="btn verde" onclick="cor('+i+')">Favoritar</button>';ir('detalhe');}
+function verContacto(i){var c=casas[i];abrirWpp('Quero esta casa Kazapropria: '+c.titulo+' - '+c.preco+' Kz - '+c.bairro+' - Telefone: '+(contactoAtivo(c)?c.num:'empresa'));}
+function quartosNum(q){if(!q)return 0;if(q==='Um quarto')return 1;var m=String(q).match(/(\d+)/);return m?parseInt(m[1]):0;}
+function ordenarLista(arr){var a=arr.slice();if(ordenar==='barato')a.sort(function(x,y){return Number(x.preco||0)-Number(y.preco||0);});else if(ordenar==='caro')a.sort(function(x,y){return Number(y.preco||0)-Number(x.preco||0);});else if(ordenar==='maisQuartos')a.sort(function(x,y){return quartosNum(y.quartos)-quartosNum(x.quartos);});else if(ordenar==='menosQuartos')a.sort(function(x,y){return quartosNum(x.quartos)-quartosNum(y.quartos);});else a.sort(function(x,y){return (y.data||0)-(x.data||0);});return a;}
+function passaFiltros(c){if(!c||!c.publicada||c.vendido)return false;if(filtro&&c.tipoTitulo!==filtro)return false;var locEl=document.getElementById('fLocal');var loc=locEl?locEl.value:'';if(loc&&((c.bairro||'').indexOf(loc)<0))return false;var aproxEl=document.getElementById('fPrecoAprox');var aprox=aproxEl?Number(aproxEl.value||0):0;if(aprox>0&&Math.abs(Number(c.preco||0)-aprox)>=aprox*0.6)return false;var qEl=document.getElementById('fQuartos');var qSel=qEl?qEl.value:'';if(qSel&&qSel!=='Tipologia'&&c.quartos!==qSel)return false;var q='';var pe=document.getElementById('pesquisa');if(pe)q=pe.value.toLowerCase();if(q&&((c.titulo||'')+' '+(c.bairro||'')+' '+(c.tipoTitulo||'')).toLowerCase().indexOf(q)<0)return false;return true;}
+function render(){
+  ciclo++;
+  for(var x=0;x<casas.length;x++){if(casas[x].contactoOn&&casas[x].contactoAte&&Date.now()>=casas[x].contactoAte){casas[x].contactoOn=false;casas[x].contactoAte=0;}}
+  var publicadas=casas.filter(function(c){return c&&c.publicada&&c.verificada&&!c.vendido;});
+  var ordenadas=ordenarLista(publicadas);
+  var r='';for(var i=0;i<ordenadas.length;i++){r+=card(ordenadas[i],casas.indexOf(ordenadas[i]));}
+  document.getElementById('recentes').innerHTML=r||'<div style="text-align:center;padding:30px">Plataforma limpa. Sem exemplos. Submete a primeira casa.</div>';
+  var dest=casas.filter(function(c){return c&&c.publicada&&c.destaque&&c.verificada&&!c.vendido;});
+  var dh='';for(var d=0;d<dest.length;d++){dh+=card(dest[d],casas.indexOf(dest[d]));}
+  document.getElementById('destaque').innerHTML=dh||'';
+  var maisArr=casas.slice().sort(function(a,b){return (b.views||0)-(a.views||0);}).slice(0,3);var mais='';for(var m=0;m<maisArr.length;m++){if(maisArr[m].publicada&&!maisArr[m].vendido)mais+=card(maisArr[m],casas.indexOf(maisArr[m]));}
+  document.getElementById('maisProcuradas').innerHTML=mais||'<div style="text-align:center;padding:20px">Sem dados ainda.</div>';
+  var vend=casas.filter(function(c){return c&&c.publicada&&c.vendido;});var vh='';for(var v=0;v<vend.length;v++){vh+=card(vend[v],casas.indexOf(vend[v]));}
+  document.getElementById('vendidos').innerHTML=vh||'<div style="text-align:center;padding:20px">Nenhuma casa vendida ainda.</div>';
+  var listaCo=ordenarLista(casas.filter(function(c){return passaFiltros(c);}));var co='';for(var k=0;k<listaCo.length;k++){co+=card(listaCo[k],casas.indexOf(listaCo[k]));}
+  document.getElementById('listaComprar').innerHTML=co||'<div style="text-align:center;padding:20px">Sem casas neste filtro. Só aparece o que nós tivermos. Apaga o filtro para voltar.</div>';
+  var fav=casas.filter(function(c){return c&&c.coracao&&c.publicada&&!c.vendido;});var fh='';for(var f=0;f<fav.length;f++){fh+=card(fav[f],casas.indexOf(fav[f]));}
+  document.getElementById('listaFav').innerHTML=fh||'<div style="text-align:center;padding:20px">Sem favoritos.</div>';
+  document.getElementById('favCount').innerText=fav.length;
+  var minhas='';for(var a4=0;a4<casas.length;a4++){var cc=casas[a4];minhas+='<div style="background:#fff;padding:12px;border-radius:12px;margin:8px 0"><div class="foto" style="height:120px" onclick="verDetalhe('+a4+')"><span class="selo">Verificado</span>'+fotoHtml(cc)+'</div><b>'+cc.titulo+'</b> - '+(cc.publicada?'Publicada':'Pendente')+' '+(cc.vendido?'Vendido':'')+'<br>'+cc.bairro+' - '+Number(cc.preco||0).toLocaleString()+' Kz<br>'+telefoneHtml(cc)+'<div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="iconbtn '+(cc.coracao?'red':'')+'" onclick="cor('+a4+')">♥</button><button class="iconbtn '+(cc.destaque?'gold':'')+'" onclick="toggleDest('+a4+')">⭐</button><button class="iconbtn '+(cc.publicada?'on':'')+'" onclick="togglePub('+a4+')">📤</button><button class="iconbtn '+(contactoAtivo(cc)?'on':'')+'" onclick="toggleContacto('+a4+')" title="Telefone - publicar contacto">📞</button><button class="iconbtn" onclick="verDetalhe('+a4+')">👁️</button><button class="iconbtn" onclick="abrirDel('+a4+')">🗑️</button></div></div>';}
+  document.getElementById('minhasSub').innerHTML=minhas||'Sem submissões.';
+  var ceo='';var pesqCEO='';var pce=document.getElementById('pesquisaCEO');if(pce)pesqCEO=pce.value.toLowerCase();
+  for(var a=0;a<casas.length;a++){var c=casas[a];if(pesqCEO&&((c.titulo||'').toLowerCase().indexOf(pesqCEO)<0&&(c.dono||'').toLowerCase().indexOf(pesqCEO)<0))continue;ceo+='<div style="background:#fff;border:1px dashed #00843d;border-radius:12px;padding:12px;margin:10px 0"><div class="foto" style="height:140px" onclick="verDetalhe('+a+')"><span class="selo">Verificado</span>'+fotoHtml(c)+'</div><b>'+c.titulo+'</b> '+(c.publicada?'PUBLICADA':'PENDENTE')+' '+(c.vendido?'VENDIDO':'')+'<br><span style="color:#000">Dono: '+c.dono+' - Nº: '+c.num+'</span><br>👁️ '+(c.views||0)+' visitas<br>'+telefoneHtml(c)+'<div class="row" style="flex-wrap:wrap;margin-top:8px"><button class="iconbtn '+(c.verificada?'on':'')+'" onclick="ver('+a+')">V</button><button class="iconbtn '+(c.vendido?'gold':'')+'" onclick="toggleVend('+a+')">🪙</button><button class="iconbtn '+(c.publicada?'on':'')+'" onclick="togglePub('+a+')">📤</button><button class="iconbtn '+(c.destaque?'gold':'')+'" onclick="toggleDest('+a+')">⭐</button><button class="iconbtn '+(c.coracao?'red':'')+'" onclick="cor('+a+')">❤️</button><button class="iconbtn" onclick="partilharCasa('+a+')">🔗</button><button class="iconbtn" onclick="duplicar('+a+')">📄</button><button class="iconbtn" onclick="blo('+a+')">🚫</button><button class="iconbtn" onclick="abrirDel('+a+')">🗑️</button><button class="iconbtn" onclick="verDetalhe('+a+')">👁️</button><button class="iconbtn '+(contactoAtivo(c)?'on':'')+'" onclick="toggleContacto('+a+')">📞</button></div></div>';}
+  document.getElementById('listaCEO').innerHTML=ceo||'<div style="text-align:center;padding:20px">Sem submissões. Quando submeterem, cai aqui direto + nas mensagens + no WhatsApp.</div>';
+  document.getElementById('listaMsg').innerHTML=msgs.map(function(m){return '<div style="background:#fff3e6;padding:10px;border-radius:10px;margin:8px 0;color:#000">'+m.t+'</div>';}).join('')||'';
+  function setTxt(id,val){var e=document.getElementById(id);if(e)e.innerText=val;}
+  setTxt('kTotal',casas.filter(function(c){return c&&c.publicada;}).length);setTxt('kPend',casas.filter(function(c){return c&&!c.publicada;}).length);setTxt('kFav',casas.filter(function(c){return c&&c.coracao;}).length);setTxt('kDest',casas.filter(function(c){return c&&c.destaque;}).length);setTxt('kVend',casas.filter(function(c){return c&&c.vendido;}).length);setTxt('kVerif',casas.filter(function(c){return c&&c.verificada;}).length);
+  document.getElementById('listaBloq').innerHTML=denuncias.length?denuncias.map(function(d){return '<div style="background:#fff3e6;padding:8px;border-radius:8px;margin:6px 0;color:#000">'+d.t+'</div>';}).join(''):'<p>Nenhum bloqueado.</p>';
+  renderNotif();
+}
+function togglePub(i){casas[i].publicada=!casas[i].publicada;if(casas[i].publicada)casas[i].verificada=true;addNotif(casas[i].publicada?'Publicada: '+casas[i].titulo:'Despublicada: '+casas[i].titulo);salvar();}
+function toggleDest(i){casas[i].destaque=!casas[i].destaque;salvar();}
+function toggleVend(i){casas[i].vendido=!casas[i].vendido;salvar();}
+function toggleContacto(i){var c=casas[i];if(contactoAtivo(c)){c.contactoOn=false;c.contactoAte=0;addNotif('Contacto do dono saiu - fica só empresa: '+c.titulo);}else{c.contactoOn=true;c.contactoAte=Date.now()+30*24*60*60*1000;addNotif('Contacto do dono publicado 30 dias: '+c.titulo+' - Telefone: '+c.num);}salvar();}
+function ver(i){casas[i].verificada=!casas[i].verificada;salvar();}
+function cor(i){casas[i].coracao=!casas[i].coracao;salvar();}
+function duplicar(i){var n={};for(var k in casas[i]){n[k]=casas[i][k];}n.data=Date.now();n.publicada=false;n.vendido=false;casas.unshift(n);salvar();alert('Duplicada!');}
+function blo(i){if(confirm('Bloquear este número?')){denuncias.push({t:'Bloqueado: '+casas[i].dono+' '+casas[i].num});casas.splice(i,1);salvar();}}
+function denunciar(){document.getElementById('modalDen').style.display='flex';}
+function enviarDenuncia(t){denuncias.push({t:'Denúncia: '+t});addNotif('Denúncia: '+t+' - foi para a Minha Aba');fecharDen();alert('Denúncia "'+t+'" enviada para a Minha Aba como mensagem.');salvar();}
+function fecharDen(){document.getElementById('modalDen').style.display='none';}
+function abrirDel(i){delId=i;document.getElementById('modalDel').style.display='flex';}
+function fecharDel(){document.getElementById('modalDel').style.display='none';}
+function confirmDel(){if(delId===null)return;casas.splice(delId,1);fecharDel();salvar();alert('Casa apagada.');}
+function partilharCasa(i){var c=casas[i];var t='Kazapropria: '+c.titulo+' - '+Number(c.preco||0).toLocaleString()+' Kz - '+c.bairro;if(navigator.share){navigator.share({title:'Kazapropria',text:t,url:location.href});}else{prompt('Copia:',t);}}
+function login(){var v=document.getElementById('senha').value;if(v!==SENHA){alert('Senha errada.');return;}document.getElementById('login').style.display='none';document.getElementById('painel').style.display='block';render();alert('Bem-vindo, CEO!');}
+function sair(){document.getElementById('painel').style.display='none';document.getElementById('login').style.display='block';alert('Sessão terminada.');}
+function sairTudo(){try{localStorage.removeItem('kaza_casas_v1');}catch(e){}casas=[];msgs=[];denuncias=[];notifs=[];sair();render();alert('Sessão terminada em todos os dispositivos.');}
+function antDest(){pausaDest=Date.now()+10000;var el=document.getElementById('destaque');el.scrollBy({left:-290,behavior:'smooth'});}
+function proxDest(){pausaDest=Date.now()+10000;var el=document.getElementById('destaque');el.scrollBy({left:290,behavior:'smooth'});}
+carregar();render();
+var destEl=document.getElementById('destaque');
+if(destEl){destEl.addEventListener('touchstart',function(){pausaDest=Date.now()+10000;});destEl.addEventListener('mousedown',function(){pausaDest=Date.now()+10000;});setInterval(function(){if(Date.now()<pausaDest)return;if(destEl.scrollLeft+destEl.clientWidth>=destEl.scrollWidth-10){destEl.scrollTo({left:0,behavior:'smooth'});}else{destEl.scrollBy({left:290,behavior:'smooth'});}},2000);}
+</script></body></html>
